@@ -1,0 +1,31 @@
+{
+  "_comment": "Copy into ~/.qwen/settings.json for the qwen-code CLI. GOTCHA: qwen-code does NOT read LM Studio's mcp.json - the IDA MCP must be registered HERE, and streamable-http uses the 'httpUrl' field (NOT 'url'). On Windows native, if 'npx' wrapping is flaky, replace each aux server with 'command':'node' + the absolute path to the installed package's dist/index.js.",
+  "security": { "auth": { "selectedType": "openai" } },
+  "model": { "name": "qwen/qwen3-8b" },
+  "mcpServers": {
+    "ida-pro-mcp": {
+      "httpUrl": "http://127.0.0.1:13337/mcp",
+      "headers": { "Accept": "application/json, text/event-stream" },
+      "timeout": 120000,
+      "trust": true
+    },
+    "sequential-thinking": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-sequential-thinking"],
+      "timeout": 60000,
+      "trust": true
+    },
+    "context7": {
+      "command": "npx",
+      "args": ["-y", "@upstash/context7-mcp"],
+      "timeout": 60000,
+      "trust": true
+    },
+    "filesystem": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "C:/notes"],
+      "timeout": 60000,
+      "trust": true
+    }
+  }
+}
