@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+
+# Secrets / machine-local config (never commit real paths or keys)
+*.local.json
+config/*.local.json
+
+# IDA databases & analyzed binaries (large / proprietary / case-specific)
+*.i64
+*.idb
+*.id0
+*.id1
+*.id2
+*.nam
+*.til
+
+# CTF target binaries (keep exploits, not the challenge binaries)
+exploit/test
+exploit/*.bin
+
+# Logs
+*.log
+server-logs/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
