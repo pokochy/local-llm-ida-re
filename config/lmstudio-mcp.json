@@ -1,8 +1,21 @@
 {
+  "_comment": "Copy into %USERPROFILE%\\.lmstudio\\mcp.json. ida-pro-mcp is the IDA MCP (remote http on :13337). The three aux servers are optional reasoning/docs/notes helpers; edit the filesystem path to a directory you want the model to read.",
   "mcpServers": {
     "ida-pro-mcp": {
       "type": "http",
       "url": "http://127.0.0.1:13337/mcp"
+    },
+    "sequential-thinking": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-sequential-thinking"]
+    },
+    "context7": {
+      "command": "npx",
+      "args": ["-y", "@upstash/context7-mcp"]
+    },
+    "filesystem": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "C:/notes"]
     }
   }
 }
